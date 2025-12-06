@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Pushdown Automaton for Arithmetic Expression Language}
+\author{Daniel Gonzales and Sina Asheghalishahi\\ EECS 510 - Theory of Computing}
+\date{November 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Formal Definition}
+
+Let $M = (Q, \Sigma, \Gamma, \delta, q_0, E, F)$ where:
+
+\begin{itemize}
+    \item $Q = \{q_0, q_1\}$ - States
+    \item $\Sigma = \{0,1,2,3,4,5,6,7,8,9,+,-,*,/,(,)\}$ - Input alphabet
+    \item $\Gamma = \{E, E', T, T', F, D, 0,1,2,3,4,5,6,7,8,9,+,-,*,/,(,)\}$ - Stack alphabet
+    \item $q_0$ - Start state
+    \item $E$ - Initial stack symbol (pushed during initialization)
+    \item $F = \{q_1\}$ - Accept states (accepts by empty stack)
+\end{itemize}
+
+\section{Grammar (LL(1))}
+
+\begin{align*}
+E &\to TE' & E' &\to +TE' \mid -TE' \mid \lambda \\
+T &\to FT' & T' &\to *FT' \mid /FT' \mid \lambda \\
+F &\to (E) \mid D & D &\to 0 \mid 1 \mid \cdots \mid 9
+\end{align*}
+
+\section{State Diagram}
+
+\begin{center}
+\begin{tikzpicture}[
+    ->,
+    >=stealth',
+    every state/.style={thick, minimum size=1.2cm, font=\large},
+    initial text=start,
+    font=\footnotesize,
+    every edge/.style={draw, thick}
+]
+
+% States
+\node[state, initial] (q0) {$q_0$};
+\node[state, accepting, right of=q0, node distance=3cm] (q1) {$q_1$};
+
+% Initialization transition
+\draw (q0) edge[above] node{$\lambda, \lambda \to E$} (q1);
+
+% Self-loop on right side of q1
+\draw (q1) edge[loop right, looseness=15, min distance=15mm] (q1);
+
+% Transition labels - listed vertically to the right
+\node[right of=q1, node distance=2cm, anchor=west, align=left] (transitions) {
+    $\lambda, E \to TE'$ \\
+    $\lambda, E' \to +TE'$ \\
+    $\lambda, E' \to -TE'$ \\
+    $\lambda, E' \to \lambda$ \\
+    $\lambda, T \to FT'$ \\
+    $\lambda, T' \to *FT'$ \\
+    $\lambda, T' \to /FT'$ \\
+    $\lambda, T' \to \lambda$ \\
+    $\lambda, F \to (E)$ \\
+    $\lambda, F \to D$ \\
+    $\lambda, D \to 0$ \\
+    $\lambda, D \to 1$ \\
+    $\lambda, D \to 2$ \\
+    $\lambda, D \to 3$ \\
+    $\lambda, D \to 4$ \\
+    $\lambda, D \to 5$ \\
+    $\lambda, D \to 6$ \\
+    $\lambda, D \to 7$ \\
+    $\lambda, D \to 8$ \\
+    $\lambda, D \to 9$ \\
+    $+, + \to \lambda$ \\
+    $-, - \to \lambda$ \\
+    $*, * \to \lambda$ \\
+    $/, / \to \lambda$ \\
+    $(, ( \to \lambda$ \\
+    $), ) \to \lambda$ \\
+    $0, 0 \to \lambda$ \\
+    $1, 1 \to \lambda$ \\
+    $2, 2 \to \lambda$ \\
+    $3, 3 \to \lambda$ \\
+    $4, 4 \to \lambda$ \\
+    $5, 5 \to \lambda$ \\
+    $6, 6 \to \lambda$ \\
+    $7, 7 \to \lambda$ \\
+    $8, 8 \to \lambda$ \\
+    $9, 9 \to \lambda$
+};
+
+\end{tikzpicture}
+\end{center}
+
+\section{Transitions}
+
+\subsection{Initialization}
+$q_0 \xrightarrow{\lambda, \lambda \to E} q_1$
+
+\subsection{Grammar Productions (in $q_1$, $\lambda$-transitions)}
+
+\begin{tabular}{llll}
+$E \to TE'$ & $E' \to +TE'$ & $E' \to -TE'$ & $E' \to \lambda$ \\
+$T \to FT'$ & $T' \to *FT'$ & $T' \to /FT'$ & $T' \to \lambda$ \\
+$F \to (E)$ & $F \to D$ & $D \to 0 \mid 1 \mid \cdots \mid 9$ &
+\end{tabular}
+
+\subsection{Terminal Matching (in $q_1$)}
+For each terminal $a \in \{0,\ldots,9,+,-,*,/,(,)\}$: $a, a \to \lambda$
+
+\section{Acceptance}
+Accept by final state: in $q_1$ with input consumed.
+
+\end{document}

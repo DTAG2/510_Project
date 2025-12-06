@@ -1,0 +1,42 @@
+q0 q1
+0 1 2 3 4 5 6 7 8 9 + - * / ( )
+E E' T T' F D 0 1 2 3 4 5 6 7 8 9 + - * / ( )
+q0
+q1
+q0 λ λ E q1
+q1 λ E TE' q1
+q1 λ E' +TE' q1
+q1 λ E' -TE' q1
+q1 λ E' λ q1
+q1 λ T FT' q1
+q1 λ T' *FT' q1
+q1 λ T' /FT' q1
+q1 λ T' λ q1
+q1 λ F (E) q1
+q1 λ F D q1
+q1 λ D 0 q1
+q1 λ D 1 q1
+q1 λ D 2 q1
+q1 λ D 3 q1
+q1 λ D 4 q1
+q1 λ D 5 q1
+q1 λ D 6 q1
+q1 λ D 7 q1
+q1 λ D 8 q1
+q1 λ D 9 q1
+q1 0 0 λ q1
+q1 1 1 λ q1
+q1 2 2 λ q1
+q1 3 3 λ q1
+q1 4 4 λ q1
+q1 5 5 λ q1
+q1 6 6 λ q1
+q1 7 7 λ q1
+q1 8 8 λ q1
+q1 9 9 λ q1
+q1 + + λ q1
+q1 - - λ q1
+q1 * * λ q1
+q1 / / λ q1
+q1 ( ( λ q1
+q1 ) ) λ q1
